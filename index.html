@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="generate, validate, and explore bip-39 mnemonics in your browser. derives the first few addresses for common chains. all local, no network." />
+
+  <title>bip39-lab</title>
+
+  <link rel="stylesheet" href="styles.css" />
+ </head>
+
+ <body>
+  <div id="preamble">
+   <h1 class="title">bip39-lab</h1>
+   <h2 class="subtitle">poke at bip-39 mnemonics in your browser</h2>
+  </div>
+
+  <p class="intro">
+   generate, validate, and derive child addresses from bip-39 mnemonics &mdash; all locally in your browser. no network calls happen for any of this; check the network tab if you don't believe me. this is a learning / inspection tool, not a wallet. <strong>do not use it to derive keys you'll actually fund</strong> &mdash; a real wallet (hardware or audited software) gives you a much smaller attack surface than a random web page.
+  </p>
+
+  <h2>generate</h2>
+  <div class="btn-row" id="strengthBtns">
+   <button class="kbtn" data-words="12">12 words</button>
+   <button class="kbtn" data-words="15">15 words</button>
+   <button class="kbtn" data-words="18">18 words</button>
+   <button class="kbtn" data-words="21">21 words</button>
+   <button class="kbtn" data-words="24">24 words</button>
+   <button class="kbtn" id="regenBtn" type="button" style="margin-left:auto;">regenerate</button>
+  </div>
+  <div class="label">mnemonic</div>
+  <div class="mono-block empty" id="genMnemonic">pick a length above.</div>
+  <div class="label">entropy (hex)</div>
+  <div class="mono-block empty" id="genEntropy">&mdash;</div>
+  <div class="btn-row">
+   <button class="kbtn" id="useGeneratedBtn" type="button">use this mnemonic below &darr;</button>
+  </div>
+
+  <h2>validate</h2>
+  <textarea class="kt" id="valInput" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="paste a 12 / 15 / 18 / 21 / 24-word mnemonic..."></textarea>
+  <div class="status idle" id="valStatus">waiting for input.</div>
+  <div class="label">recovered entropy (hex)</div>
+  <div class="mono-block empty" id="valEntropy">&mdash;</div>
+
+  <h2>derive</h2>
+  <p class="note" style="margin-top:0;">derives the first 5 child addresses from the mnemonic above. uses the bip-39 seed (mnemonic + optional passphrase) and bip-32 hd derivation.</p>
+  <div class="label">passphrase (optional, bip-39)</div>
+  <input class="passphrase" id="passphrase" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="leave empty for the standard derivation" />
+  <div class="status idle" id="derStatus">enter a valid mnemonic above.</div>
+
+  <table class="derivations" id="ethTable" hidden>
+   <caption>ethereum &mdash; <code>m/44'/60'/0'/0/i</code></caption>
+   <thead><tr><th style="width:60px;">i</th><th>address (eip-55)</th></tr></thead>
+   <tbody></tbody>
+  </table>
+
+  <table class="derivations" id="btcTable" hidden>
+   <caption>bitcoin (legacy p2pkh) &mdash; <code>m/44'/0'/0'/0/i</code></caption>
+   <thead><tr><th style="width:60px;">i</th><th>address</th></tr></thead>
+   <tbody></tbody>
+  </table>
+
+  <p class="foot">
+   <a href="https://kithalden.github.io/">&larr; back to kithalden</a>
+   &nbsp;&middot;&nbsp;
+   <a href="https://github.com/kithalden/bip39-lab">source</a>
+  </p>
+
+  <script type="module" src="app.js"></script>
+ </body>
+</html>
